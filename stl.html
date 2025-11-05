@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>لوحة المفاتيح العربية</title>
+<style>
+:root {
+  --bg: #f7f8fa;
+  --fg: #333;
+  --primary: #b652a0;
+  --accent: #156419;
+  --key-bg: #d8c4c4;
+  --key-border: #10ad37;
+  --key-active: #8b7323;
+}
+.dark {
+  --bg: #1a202c;
+  --fg: #e2e8f0;
+  --primary: #63b3ed;
+  --accent: #68d391;
+  --key-bg: #2d3748;
+  --key-border: #4a5568;
+  --key-active: #4a5568;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Segoe UI", sans-serif;
+  transition: 0.3s, color 0.3s;
+}
+header {
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  position: sticky;
+  top: 0;
+}
+header h1 {
+  font-size: 1.2rem;
+  margin: 0;
+}
+header button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+}
+header button:hover {
+  background: rgba(255,255,255,0.15);
+}
+main {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 60px);
+}
+textarea {
+  flex: 1;
+  margin: 10px;
+  padding: 15px;
+  font-size: 18px;
+  border: 1px solid var(--key-border);
+  border-radius: 10px;
+  background: var(--key-bg);
+  color: var(--fg);
+  resize: none;
+}
+.keyboard {
+  background: var(--bg);
+  border-top: 1px solid var(--key-border);
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+}
+.k-row {
+  display: flex;
+  justify-content: center;
+}
+.k {
+  background: var(--key-bg);
+  border: 1px solid var(--key-border);
+  border-radius: 8px;
+  margin: 0 3px;
+  padding: 12px;
+  font-size: 16px;
+  min-width: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition:  0.2s, transform 0.1s;
+}
+.k:active {
+  background: var(--key-active);
+  transform: translateY(2px);
+}
+.k-wide {
+  flex: 1.5;
+}
+.k-space {
+  flex: 5;
+}
+.k-special {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+}
+.k-special:active {
+  background: var(--accent);
+}
+@media (max-width: 768px) {
+  .k {
+    font-size: 14px;
+    min-width: 30px;
+    padding: 10px;
+  }
+}
+@media (max-width: 480px) {
+  header h1 { font-size: 1rem; }
+  textarea { font-size: 16px; }
+  .k { font-size: 12px; padding: 8px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>لوحة المفاتيح العربية</h1>
+  <div>
+    <button id="toggle-theme">🌗</button>
+    <button id="toggle-lang">🌐</button>
+  </div>
+</header>
+
+<main>
+  <textarea id="text" placeholder="اكتب هنا..."></textarea>
+  <div class="keyboard" id="keyboard"></div>
+</main>
+
+<script>
+const text = document.getElementById("text");
+const keyboard = document.getElementById ( "keyboard");
+const themeBtn = document.getElementById("toggle-theme");
+const langBtn = document.getElementById("toggle-lang");
+
+let lang = "ar";
+let shift = false;
+
+const layouts = {
+  ar: {
+    normal: [
+      ["ذ","1","2","3","4","5","6","7","8","9","0","-","=","⌫"],
+      ["ض","ص","ث","ق","ف","غ","ع","ه","خ","ح","ج","د"],
+      ["ش","س","ي","ب","ل","ا","ت","ن","م","ك","ط","⏎"],
+      ["⇧","ئ","ء","ؤ","ر","ى","ة","و","ز","ظ","⇧"],
+      ["🌐","مسافة"]
+    ],
+    shift: [
+      ["ّ","!","@","#","$","%","^","&","*","(",")","_","+","⌫"],
+      ["َ","ً","ُ","ٌ","ِ","ٍ","~","ْ","[","]","{","}"],
+      ["ش","س","ي","ب","ل","إ","ت","ن","م","ك","ط","⏎"],
+      ["⇧","ئ","ء","ؤ","ر","ى","ة","و","ز","ظ","⇧"],
+      ["🌐","مسافة"]
+    ]
+  },
+  en: {
+    normal: [
+      ["`","1","2","3","4","5","6","7","8","9","0","-","=","⌫"],
+      ["q","w","e","r","t","y","u","i","o","p","[","]"],
+      ["a","s","d","f","g","h","j","k","l",";","'","⏎"],
+      ["⇧","z","x","c","v","b","n","m",",",".","/","⇧"],
+      ["🌐","space"]
+    ],
+    shift: [
+      ["~","!","@","#","$","%","^","&","*","(",")","_","+","⌫"],
+      ["Q","W","E","R","T","Y","U","I","O","P","{","}"],
+      ["A","S","D","F","G","H","J","K","L",":","\"","⏎"],
+      ["⇧","Z","X","C","V","B","N","M","<",">","?","⇧"],
+      ["🌐","space"]
+    ]
+  }
+};
+
+function renderKeyboard() {
+  keyboard.innerHTML = "";
+  const keys = layouts[lang][shift ? "shift" : "normal"];
+  keys.forEach(row => {
+    const r = document.createElement("div");
+    r.className = "k-row";
+    row.forEach(k => {
+      const key = document.createElement("button");
+      key.className = "k";
+      key.textContent = k === "مسافة" || k === "space" ? "" : k;
+      if (k === "مسافة" || k === "space") {
+        key.classList.add("k-space");
+        key.textContent = "";
+      }
+      if (["⌫","⏎","⇧","🌐"].includes(k)) key.classList.add("k-special");
+      key.addEventListener("click", () => pressKey(k));
+      r.appendChild(key);
+    });
+    keyboard.appendChild(r);
+  });
+}
+
+function pressKey(k) {
+  if (k === "⌫") text.value = text.value.slice(0, -1);
+  else if (k === "⏎") text.value += "\n";
+  else if (k === "⇧") { shift = !shift; renderKeyboard(); }
+  else if (k === "🌐" || k === "language" || k === "مسافة") {
+    if (k === "🌐" || k === "language") {
+      lang = lang === "ar" ? "en" : "ar";
+      renderKeyboard();
+    } else text.value += " ";
+  } else if (k === "space") text.value += " ";
+  else text.value += k;
+  text.focus();
+}
+
+themeBtn.addEventListener("click", ()=> {
+  document.body.classList.toggle("dark");
+});
+langBtn.addEventListener("click", ()=> {
+  lang = lang === "ar" ? "en" : "ar";
+  renderKeyboard();
+});
+
+renderKeyboard();
+</script>
+</body>
+</html>
