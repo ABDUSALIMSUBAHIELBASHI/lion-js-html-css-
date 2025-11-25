@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n-key="page-title">Asiatic Lion - Conservation Landing Page (2025 Design)</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header>
+    <nav class="container"> 
+      <h2 class="logo">Abdusalim</h2>
+      <ul class="nav-links">
+        <li><a href="#species" data-i18n-key="nav-species">Species</a></li>
+        <li><a href="#about" data-i18n-key="nav-about">About Us</a></li>
+        <li><a href="#work" data-i18n-key="nav-work">Our Work</a></li>
+        <li><a href="#involved" data-i18n-key="nav-involved">Get Involved</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <div class="language-switcher">
+          <label for="language-select" class="sr-only" data-i18n-key="lang-select-label">Select Language</label>
+          <select id="language-select" onchange="changeLanguage(this.value)" aria-label="Language Selector" title="Select your preferred language">
+            <option value="en" selected>English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="zh">中文 (Chinese)</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="pt">Português</option>
+          </select>
+        </div>
+
+        <button class="btn btn-secondary" onclick="openModal('signup-modal')" data-i18n-key="btn-signup">Sign Up</button>
+        <button class="btn btn-secondary" onclick="openModal('login-modal')" data-i18n-key="btn-login">Log In</button>
+        
+        <a href="#donate" class="btn btn-primary" data-i18n-key="btn-donate">Donate</a>
+      </div>
+      <div class="menu-icon" onclick="toggleMenu()">☰</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1 data-i18n-key="hero-headline">The Majestic Asiatic Lion<span></span></h1>
+        <p><span data-i18n-key="hero-status-label">Status:</span> <strong class="status-endangered" data-i18n-key="hero-status-value">Critically Endangered</strong></p>
+        <p><br><span data-i18n-key="p-hero-text">The **Asiatic Lion**, a critically endangered species, survives only within the Gir Forest of India. Our mission is to secure the future of this magnificent creature through relentless global conservation.</span> <br></p>
+        <a href="https://unsplash.com/s/photos/lion" class="btn learn-more" data-i18n-key="btn-explore">Explore the Species</a>
+      </div>
+      <div class="hero-image">
+        <img src="l.jpeg" alt="Asiatic Lion" loading="eager" />
+        <a href="https://youtu.be/pUKoepUtOKw" class="video-link" data-i18n-key="video-link">Watch African Lion Video</a>
+      </div>
+    </section>
+
+    <section id="species" class="section">
+      <div class="text-box">
+        <h2 data-i18n-key="h2-species">Species Profile</h2>
+        <p data-i18n-key="p-species-text">The **Panthera leo persica** is the last surviving population of the Asiatic Lion, confined exclusively to the Gir Forest National Park. Protecting this unique subspecies is paramount to global biodiversity. (Source: <a href="https://www.freepik.com/free-photos-vectors/lion/2#uuid=a35e8537-6110-496e-8439-8dfd9dc38f3c" target="_blank">Image Reference</a>)</p>
+      </div>
+      <div class="image-box">
+        <img src="g.jpeg" alt="Asiatic Lion in Gir Forest" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="about" class="section reverse">
+      <div class="text-box">
+        <h2 data-i18n-key="h2-about">Our Commitment</h2>
+        <p data-i18n-key="p-about-text">We are a **dedicated global conservation organization** committed to safeguarding critically endangered species and their fragile ecosystems. Our strategy integrates sustainable practices with empowering local communities.</p>
+      </div>
+      <div class="image-box">
+        <img src="o.jpeg" alt="Wildlife Conservation Group" loading="lazy" />
+      </div>
+    </section>
+    
+    <section id="work" class="section">
+      <div class="text-box">
+        <h2 data-i18n-key="h2-work">Field Initiatives</h2>
+        <p data-i18n-key="p-work-text">Our **core initiatives** span intensive ecological research, establishing and managing anti-poaching units for **habitat security**, and fostering **community stewardship** through education programs. We are building a secure future for the Asiatic Lion.</p>
+      </div>
+      <div class="image-box">
+        <img src="w.jpeg" alt="Conservation Team at Work" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="involved" class="section reverse">
+      <div class="text-box">
+        <h2 data-i18n-key="h2-involved">Join Our Pride</h2>
+        <p data-i18n-key="p-involved-text">Your involvement drives our success. **Join our pride** to make a tangible impact: **Volunteer** your skills, become an **Advocate** on social media, or **Donate** to fund field operations. Help us protect wildlife today.</p>
+      </div>
+      <div class="image-box">
+        <img src="l.jpeg" alt="Lion looking out" loading="lazy" />
+      </div>
+    </section>
+
+    <section id="donate" class="form-section">
+      <h2 data-i18n-key="h2-donate">Fuel Our Mission</h2>
+      <p data-i18n-key="p-donate-text">Every contribution fuels our mission. Your funds go directly towards **critical research**, **rescue operations**, and **on-the-ground habitat defense** for the Asiatic Lion and other species.</p>
+      
+      <form id="donationForm" onsubmit="return handleSubmit(event)">
+        <input type="text" id="name" data-i18n-key="input-name-placeholder" placeholder="Full Name" required aria-label="Your Name" />
+        <input type="email" id="email" data-i18n-key="input-email-placeholder" placeholder="Email Address" required aria-label="Your Email" />
+        <input type="number" id="amount" data-i18n-key="input-amount-placeholder" placeholder="Pledge Amount ($)" required min="5" aria-label="Donation Amount" />
+        <textarea id="message" data-i18n-key="input-message-placeholder" placeholder="A message of support (Optional)" aria-label="Your Message"></textarea>
+        <button type="submit" class="btn btn-primary" data-i18n-key="btn-pledge">Pledge & Donate</button>
+      </form>
+      <p class="success-msg" id="successMsg"></p>
+
+      <div class="contact-info">
+        <h3 data-i18n-key="h3-contact">Connect With Us</h3>
+        <p><strong data-i18n-key="phone-label">📞 Phone:</strong> +250 739 390 715</p>
+        <p><strong data-i18n-key="email-label">📧 Email:</strong> salimabdu759@gmail.com</p>
+        <p><strong data-i18n-key="hq-label">📍 Headquarters:</strong> Kigali, Rwanda</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="login-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('login-modal')" aria-label="Close Log In form">&times;</span>
+      <h2 data-i18n-key="h2-login">Member Login</h2>
+      <form id="loginForm" action="#" method="POST" onsubmit="handleLogin(event)">
+        <label for="login-email" class="sr-only" data-i18n-key="login-email-label">Email:</label>
+        <input type="email" id="login-email" name="email" data-i18n-key="input-email-placeholder" placeholder="Email Address" required>
+        
+        <label for="login-password" class="sr-only" data-i18n-key="login-pass-label">Password:</label>
+        <input type="password" id="login-password" name="password" data-i18n-key="input-pass-placeholder" placeholder="Password" required>
+        
+        <button type="submit" class="btn btn-primary" data-i18n-key="btn-secure-login">Secure Log In</button>
+        <p class="forgot-password"><a href="#" data-i18n-key="link-forgot-pass">Forgot Password?</a></p>
+      </form>
+      <p class="modal-switch"><span data-i18n-key="p-no-account">Don't have an account?</span> <a href="#" onclick="switchModal('login-modal', 'signup-modal')" data-i18n-key="link-signup-today">Sign Up Today</a></p>
+    </div>
+  </div>
+
+  <div id="signup-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('signup-modal')" aria-label="Close Sign Up form">&times;</span>
+      <h2 data-i18n-key="h2-signup">Create Account</h2>
+      <form id="signupForm" action="#" method="POST" onsubmit="handleSignup(event)">
+        <label for="signup-name" class="sr-only" data-i18n-key="signup-name-label">Name:</label>
+        <input type="text" id="signup-name" name="name" data-i18n-key="input-name-placeholder" placeholder="Full Name" required>
+        
+        <label for="signup-email" class="sr-only" data-i18n-key="signup-email-label">Email:</label>
+        <input type="email" id="signup-email" name="email" data-i18n-key="input-email-placeholder" placeholder="Email Address" required>
+        
+        <label for="signup-password" class="sr-only" data-i18n-key="signup-pass-label">Password:</label>
+        <input type="password" id="signup-password" name="password" data-i18n-key="input-create-pass-placeholder" placeholder="Create Secure Password" required>
+        
+        <button type="submit" class="btn btn-primary" data-i18n-key="btn-join-community">Join the Community</button>
+      </form>
+      <p class="modal-switch"><span data-i18n-key="p-already-member">Already a member?</span> <a href="#" onclick="switchModal('signup-modal', 'login-modal')" data-i18n-key="link-login-now">Log In</a></p>
+    </div>
+  </div>
+
+
+  <footer>
+    <div class="footer-content container">
+      <p class="copyright">
+        &copy; 2025 Abdusalim - <span data-i18n-key="footer-copyright">Asiatic Lion Conservation. All rights reserved.</span>
+      </p>
+      <div class="footer-links">
+        <a href="https://www.privacypolicygenerator.info/" data-i18n-key="link-privacy">Privacy Policy</a>
+        <a href="https://www.youtube.com/watch?v=5_GZl9I7-H4" data-i18n-key="link-terms">Terms of Use</a>
+        <a href=" https://bbyouth.org/get-involved/donate/?gad_
+        source=1&gad_campaignid=22851807791&gbraid=0AAAAA9trkKeufK4G3yJwo
+        JkeggjxmlefP&gclid=Cj0KCQiAoZDJBhC0ARIsAERP-F84X-VtNHQ
+        _AO1h75tlVLgKpp02bU3hoMqmTqa8WlMkEwvG3U_
+        ZQOwaAprHEALw_wcBdonate" data-i18n-key="link-support">Support Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- 1. LANGUAGE DATA STORE ---
+    // The language content is stored here as a JavaScript object (similar to a JSON file).
+    const translations = {
+      // ENGLISH (en)
+      'en': {
+        'page-title': 'Asiatic Lion - Conservation Landing Page (2025 Design)',
+        'nav-species': 'Species',
+        'nav-about': 'About Us',
+        'nav-work': 'Our Work',
+        'nav-involved': 'Get Involved',
+        'btn-signup': 'Sign Up',
+        'btn-login': 'Log In',
+        'btn-donate': 'Donate',
+        'lang-select-label': 'Select Language',
+        'hero-headline': 'The Majestic Asiatic Lion',
+        'hero-status-label': 'Status:',
+        'hero-status-value': 'Critically Endangered',
+        'p-hero-text': 'The **Asiatic Lion**, a critically endangered species, survives only within the Gir Forest of India. Our mission is to secure the future of this magnificent creature through relentless global conservation.',
+        'btn-explore': 'Explore the Species',
+        'video-link': 'Watch African Lion Video',
+        'h2-species': 'Species Profile',
+        'p-species-text': 'The **Panthera leo persica** is the last surviving population of the Asiatic Lion, confined exclusively to the Gir Forest National Park. Protecting this unique subspecies is paramount to global biodiversity. (Source: Image Reference)',
+        'h2-about': 'Our Commitment',
+        'p-about-text': 'We are a **dedicated global conservation organization** committed to safeguarding critically endangered species and their fragile ecosystems. Our strategy integrates sustainable practices with empowering local communities.',
+        'h2-work': 'Field Initiatives',
+        'p-work-text': 'Our **core initiatives** span intensive ecological research, establishing and managing anti-poaching units for **habitat security**, and fostering **community stewardship** through education programs. We are building a secure future for the Asiatic Lion.',
+        'h2-involved': 'Join Our Pride',
+        'p-involved-text': 'Your involvement drives our success. **Join our pride** to make a tangible impact: **Volunteer** your skills, become an **Advocate** on social media, or **Donate** to fund field operations. Help us protect wildlife today.',
+        'h2-donate': 'Fuel Our Mission',
+        'p-donate-text': 'Every contribution fuels our mission. Your funds go directly towards **critical research**, **rescue operations**, and **on-the-ground habitat defense** for the Asiatic Lion and other species.',
+        'input-name-placeholder': 'Full Name',
+        'input-email-placeholder': 'Email Address',
+        'input-amount-placeholder': 'Pledge Amount ($)',
+        'input-message-placeholder': 'A message of support (Optional)',
+        'btn-pledge': 'Pledge & Donate',
+        'h3-contact': 'Connect With Us',
+        'phone-label': '📞 Phone:',
+        'email-label': '📧 Email:',
+        'hq-label': '📍 Headquarters:',
+        'footer-copyright': 'Asiatic Lion Conservation. All rights reserved.',
+        'link-privacy': 'Privacy Policy',
+        'link-terms': 'Terms of Use',
+        'link-support': 'Support Us',
+        'h2-login': 'Member Login',
+        'login-email-label': 'Email:',
+        'login-pass-label': 'Password:',
+        'input-pass-placeholder': 'Password',
+        'btn-secure-login': 'Secure Log In',
+        'link-forgot-pass': 'Forgot Password?',
+        'p-no-account': "Don't have an account?",
+        'link-signup-today': 'Sign Up Today',
+        'h2-signup': 'Create Account',
+        'signup-name-label': 'Name:',
+        'signup-email-label': 'Email:',
+        'signup-pass-label': 'Password:',
+        'input-create-pass-placeholder': 'Create Secure Password',
+        'btn-join-community': 'Join the Community',
+        'p-already-member': 'Already a member?',
+        'link-login-now': 'Log In',
+      },
+      // SPANISH (es)
+      'es': {
+        'page-title': 'León Asiático - Página de Conservación (Diseño 2025)',
+        'nav-species': 'Especies',
+        'nav-about': 'Sobre Nosotros',
+        'nav-work': 'Nuestro Trabajo',
+        'nav-involved': 'Participar',
+        'btn-signup': 'Registrarse',
+        'btn-login': 'Iniciar Sesión',
+        'btn-donate': 'Donar',
+        'lang-select-label': 'Seleccionar Idioma',
+        'hero-headline': 'El Majestuoso León Asiático',
+        'hero-status-label': 'Estado:',
+        'hero-status-value': 'En Peligro Crítico',
+        'p-hero-text': 'El **León Asiático**, una especie en peligro crítico, sobrevive solo dentro del Bosque Gir de la India. Nuestra misión es asegurar el futuro de esta magnífica criatura a través de una conservación global implacable.',
+        'btn-explore': 'Explorar la Especie',
+        'video-link': 'Ver Video del León Africano',
+        'h2-species': 'Perfil de la Especie',
+        'p-species-text': 'La **Panthera leo persica** es la última población sobreviviente del León Asiático, confinada exclusivamente al Parque Nacional del Bosque Gir. Proteger esta subespecie única es fundamental para la biodiversidad global. (Fuente: Referencia de Imagen)',
+        'h2-about': 'Nuestro Compromiso',
+        'p-about-text': 'Somos una **organización de conservación global dedicada** a salvaguardar especies en peligro crítico y sus ecosistemas frágiles. Nuestra estrategia integra prácticas sostenibles con el empoderamiento de las comunidades locales.',
+        'h2-work': 'Iniciativas de Campo',
+        'p-work-text': 'Nuestras **iniciativas centrales** abarcan investigación ecológica intensiva, establecimiento y gestión de unidades anti-caza furtiva para la **seguridad del hábitat**, y fomento de la **administración comunitaria** a través de programas educativos. Estamos construyendo un futuro seguro para el León Asiático.',
+        'h2-involved': 'Únete a Nuestra Manada',
+        'p-involved-text': 'Tu participación impulsa nuestro éxito. **Únete a nuestra manada** para lograr un impacto tangible: **Ofrece tu voluntariado**, conviértete en **Defensor** en las redes sociales, o **Dona** para financiar operaciones de campo. Ayúdanos a proteger la vida silvestre hoy.',
+        'h2-donate': 'Impulsa Nuestra Misión',
+        'p-donate-text': 'Cada contribución impulsa nuestra misión. Tus fondos se destinan directamente a la **investigación crítica**, **operaciones de rescate** y la **defensa del hábitat en el terreno** para el León Asiático y otras especies.',
+        'input-name-placeholder': 'Nombre Completo',
+        'input-email-placeholder': 'Correo Electrónico',
+        'input-amount-placeholder': 'Monto de la Promesa ($)',
+        'input-message-placeholder': 'Un mensaje de apoyo (Opcional)',
+        'btn-pledge': 'Prometer y Donar',
+        'h3-contact': 'Conéctate con Nosotros',
+        'phone-label': '📞 Teléfono:',
+        'email-label': '📧 Correo Electrónico:',
+        'hq-label': '📍 Sede Central:',
+        'footer-copyright': 'Conservación del León Asiático. Todos los derechos reservados.',
+        'link-privacy': 'Política de Privacidad',
+        'link-terms': 'Términos de Uso',
+        'link-support': 'Apoyarnos',
+        'h2-login': 'Acceso para Miembros',
+        'login-email-label': 'Correo Electrónico:',
+        'login-pass-label': 'Contraseña:',
+        'input-pass-placeholder': 'Contraseña',
+        'btn-secure-login': 'Iniciar Sesión Seguro',
+        'link-forgot-pass': '¿Olvidaste tu Contraseña?',
+        'p-no-account': "¿No tienes una cuenta?",
+        'link-signup-today': 'Regístrate Hoy',
+        'h2-signup': 'Crear Cuenta',
+        'signup-name-label': 'Nombre:',
+        'signup-email-label': 'Correo Electrónico:',
+        'signup-pass-label': 'Contraseña:',
+        'input-create-pass-placeholder': 'Crear Contraseña Segura',
+        'btn-join-community': 'Únete a la Comunidad',
+        'p-already-member': '¿Ya eres miembro?',
+        'link-login-now': 'Iniciar Sesión',
+      },
+      // FRENCH (fr)
+      'fr': {
+        'page-title': 'Lion d\'Asie - Page de Conservation (Design 2025)',
+        'nav-species': 'Espèces',
+        'nav-about': 'À Propos',
+        'nav-work': 'Notre Travail',
+        'nav-involved': 'S\'Impliquer',
+        'btn-signup': 'S\'inscrire',
+        'btn-login': 'Se Connecter',
+        'btn-donate': 'Faire un Don',
+        'lang-select-label': 'Sélectionner la Langue',
+        'hero-headline': 'Le Majestueux Lion d\'Asie',
+        'hero-status-label': 'Statut:',
+        'hero-status-value': 'En Danger Critique',
+        'p-hero-text': 'Le **Lion d\'Asie**, une espèce en danger critique, ne survit que dans la Forêt de Gir en Inde. Notre mission est d\'assurer l\'avenir de cette magnifique créature grâce à une conservation mondiale incessante.',
+        'btn-explore': 'Explorer l\'Espèce',
+        'video-link': 'Voir la Vidéo du Lion d\'Afrique',
+        'h2-species': 'Profil de l\'Espèce',
+        'p-species-text': 'Le **Panthera leo persica** est la dernière population survivante du Lion d\'Asie, confinée exclusivement au Parc National de la Forêt de Gir. Protéger cette sous-espèce unique est primordial pour la biodiversité mondiale. (Source: Référence Image)',
+        'h2-about': 'Notre Engagement',
+        'p-about-text': 'Nous sommes une **organisation mondiale de conservation dédiée** à la sauvegarde des espèces en danger critique et de leurs écosystèmes fragiles. Notre stratégie intègre des pratiques durables et l\'autonomisation des communautés locales.',
+        'h2-work': 'Initiatives sur le Terrain',
+        'p-work-text': 'Nos **initiatives principales** comprennent la recherche écologique intensive, la mise en place et la gestion d\'unités anti-braconnage pour la **sécurité de l\'habitat**, et la promotion de la **gestion communautaire** par le biais de programmes d\'éducation. Nous bâtissons un avenir sûr pour le Lion d\'Asie.',
+        'h2-involved': 'Rejoignez Notre Fierté',
+        'p-involved-text': 'Votre implication est la clé de notre succès. **Rejoignez notre fierté** pour avoir un impact tangible : **Faites du bénévolat**, devenez **Ambassadeur** sur les réseaux sociaux, ou **Faites un don** pour financer les opérations sur le terrain. Aidez-nous à protéger la faune aujourd\'hui.',
+        'h2-donate': 'Alimentez Notre Mission',
+        'p-donate-text': 'Chaque contribution alimente notre mission. Vos fonds sont directement alloués à la **recherche critique**, aux **opérations de sauvetage** et à la **défense de l\'habitat sur le terrain** pour le Lion d\'Asie et d\'autres espèces.',
+        'input-name-placeholder': 'Nom Complet',
+        'input-email-placeholder': 'Adresse E-mail',
+        'input-amount-placeholder': 'Montant de l\'Engagement ($)',
+        'input-message-placeholder': 'Un message de soutien (Optionnel)',
+        'btn-pledge': 'Promettre et Donner',
+        'h3-contact': 'Connectez-vous avec Nous',
+        'phone-label': '📞 Téléphone:',
+        'email-label': '📧 E-mail:',
+        'hq-label': '📍 Siège Social:',
+        'footer-copyright': 'Conservation du Lion d\'Asie. Tous droits réservés.',
+        'link-privacy': 'Politique de Confidentialité',
+        'link-terms': 'Conditions d\'Utilisation',
+        'link-support': 'Nous Soutenir',
+        'h2-login': 'Accès Membre',
+        'login-email-label': 'E-mail:',
+        'login-pass-label': 'Mot de Passe:',
+        'input-pass-placeholder': 'Mot de Passe',
+        'btn-secure-login': 'Connexion Sécurisée',
+        'link-forgot-pass': 'Mot de passe oublié?',
+        'p-no-account': "Vous n'avez pas de compte?",
+        'link-signup-today': 'Inscrivez-vous Aujourd\'hui',
+        'h2-signup': 'Créer un Compte',
+        'signup-name-label': 'Nom:',
+        'signup-email-label': 'E-mail:',
+        'signup-pass-label': 'Mot de Passe:',
+        'input-create-pass-placeholder': 'Créer un Mot de Passe Sécurisé',
+        'btn-join-community': 'Rejoindre la Communauté',
+        'p-already-member': 'Déjà membre?',
+        'link-login-now': 'Se Connecter',
+      },
+      // GERMAN (de) - NEW
+      'de': {
+        'page-title': 'Asiatischer Löwe - Naturschutz-Landingpage (2025 Design)',
+        'nav-species': 'Spezies',
+        'nav-about': 'Über Uns',
+        'nav-work': 'Unsere Arbeit',
+        'nav-involved': 'Mitmachen',
+        'btn-signup': 'Registrieren',
+        'btn-login': 'Anmelden',
+        'btn-donate': 'Spenden',
+        'lang-select-label': 'Sprache auswählen',
+        'hero-headline': 'Der Majestätische Asiatische Löwe',
+        'hero-status-label': 'Status:',
+        'hero-status-value': 'Vom Aussterben bedroht',
+        'p-hero-text': 'Der **Asiatische Löwe**, eine vom Aussterben bedrohte Art, überlebt nur im Gir-Wald in Indien. Unsere Mission ist es, die Zukunft dieser prächtigen Kreatur durch unermüdlichen globalen Naturschutz zu sichern.',
+        'btn-explore': 'Spezies erkunden',
+        'video-link': 'Video zum Afrikanischen Löwen ansehen',
+        'h2-species': 'Spezies-Profil',
+        'p-species-text': 'Die **Panthera leo persica** ist die letzte überlebende Population des Asiatischen Löwen, die ausschließlich auf den Gir Forest National Park beschränkt ist. Der Schutz dieser einzigartigen Unterart ist für die globale Artenvielfalt von größter Bedeutung. (Quelle: Bildreferenz)',
+        'h2-about': 'Unser Engagement',
+        'p-about-text': 'Wir sind eine **engagierte globale Naturschutzorganisation**, die sich dem Schutz stark gefährdeter Arten und ihrer fragilen Ökosysteme verschrieben hat. Unsere Strategie integriert nachhaltige Praktiken mit der Stärkung lokaler Gemeinschaften.',
+        'h2-work': 'Feldinitiativen',
+        'p-work-text': 'Unsere **Kerninitiativen** umfassen intensive ökologische Forschung, die Einrichtung und Verwaltung von Anti-Wilderei-Einheiten zur **Sicherung des Lebensraums** sowie die Förderung des **Gemeinwohls** durch Bildungsprogramme. Wir bauen eine sichere Zukunft für den Asiatischen Löwen auf.',
+        'h2-involved': 'Werden Sie Teil unseres Rudels',
+        'p-involved-text': 'Ihr Engagement treibt unseren Erfolg voran. **Werden Sie Teil unseres Rudels**, um einen spürbaren Beitrag zu leisten: **Melden Sie sich freiwillig**, werden Sie **Botschafter** in den sozialen Medien oder **Spenden** Sie, um Feldeinsätze zu finanzieren. Helfen Sie uns noch heute, die Tierwelt zu schützen.',
+        'h2-donate': 'Unterstützen Sie unsere Mission',
+        'p-donate-text': 'Jeder Beitrag unterstützt unsere Mission. Ihre Mittel fließen direkt in **kritische Forschung**, **Rettungsaktionen** und die **Verteidigung des Lebensraums vor Ort** für den Asiatischen Löwen und andere Arten.',
+        'input-name-placeholder': 'Vollständiger Name',
+        'input-email-placeholder': 'E-Mail-Adresse',
+        'input-amount-placeholder': 'Spendenzusage ($)',
+        'input-message-placeholder': 'Eine Botschaft der Unterstützung (Optional)',
+        'btn-pledge': 'Zusage & Spenden',
+        'h3-contact': 'Kontaktieren Sie uns',
+        'phone-label': '📞 Telefon:',
+        'email-label': '📧 E-Mail:',
+        'hq-label': '📍 Hauptsitz:',
+        'footer-copyright': 'Asiatischer Löwenschutz. Alle Rechte vorbehalten.',
+        'link-privacy': 'Datenschutzbestimmungen',
+        'link-terms': 'Nutzungsbedingungen',
+        'link-support': 'Unterstützen Sie uns',
+        'h2-login': 'Mitglieder-Login',
+        'login-email-label': 'E-Mail:',
+        'login-pass-label': 'Passwort:',
+        'input-pass-placeholder': 'Passwort',
+        'btn-secure-login': 'Sicher Anmelden',
+        'link-forgot-pass': 'Passwort vergessen?',
+        'p-no-account': 'Sie haben noch kein Konto?',
+        'link-signup-today': 'Heute registrieren',
+        'h2-signup': 'Konto erstellen',
+        'signup-name-label': 'Name:',
+        'signup-email-label': 'E-Mail:',
+        'signup-pass-label': 'Passwort:',
+        'input-create-pass-placeholder': 'Sicheres Passwort erstellen',
+        'btn-join-community': 'Der Community beitreten',
+        'p-already-member': 'Bereits Mitglied?',
+        'link-login-now': 'Anmelden',
+      },
+      // CHINESE (zh) - NEW
+      'zh': {
+        'page-title': '亚洲狮 - 保护登陆页 (2025设计)',
+        'nav-species': '物种',
+        'nav-about': '关于我们',
+        'nav-work': '我们的工作',
+        'nav-involved': '参与其中',
+        'btn-signup': '注册',
+        'btn-login': '登录',
+        'btn-donate': '捐款',
+        'lang-select-label': '选择语言',
+        'hero-headline': '雄伟的亚洲狮',
+        'hero-status-label': '状态:',
+        'hero-status-value': '极度濒危',
+        'p-hero-text': '**亚洲狮**是一种极度濒危物种，仅在印度古吉拉特邦的吉尔森林中生存。我们的使命是通过不懈的全球保护来确保这种壮丽生物的未来。',
+        'btn-explore': '探索物种',
+        'video-link': '观看非洲狮视频',
+        'h2-species': '物种简介',
+        'p-species-text': '**Panthera leo persica**是亚洲狮最后的幸存种群，仅限于吉尔森林国家公园。保护这一独特的亚种对全球生物多样性至关重要。（来源：图片参考）',
+        'h2-about': '我们的承诺',
+        'p-about-text': '我们是一个**致力于全球保护的组织**，致力于保护极度濒危物种及其脆弱的生态系统。我们的战略将可持续实践与赋权当地社区相结合。',
+        'h2-work': '实地行动',
+        'p-work-text': '我们的**核心举措**包括密集的生态研究、建立和管理反偷猎单位以确保**栖息地安全**，并通过教育计划促进**社区管理**。我们正在为亚洲狮建设一个安全的未来。',
+        'h2-involved': '加入我们',
+        'p-involved-text': '您的参与推动我们的成功。**加入我们**，产生切实的影响：**志愿服务**您的技能，在社交媒体上成为**倡导者**，或**捐款**以资助实地行动。今天就帮助我们保护野生动物。',
+        'h2-donate': '为我们的使命注入动力',
+        'p-donate-text': '您的每一份贡献都为我们的使命注入了动力。您的资金直接用于亚洲狮和其他物种的**关键研究**、**救援行动**和**实地栖息地防御**。',
+        'input-name-placeholder': '全名',
+        'input-email-placeholder': '电子邮件地址',
+        'input-amount-placeholder': '承诺金额 ($)',
+        'input-message-placeholder': '支持信息（可选）',
+        'btn-pledge': '承诺并捐款',
+        'h3-contact': '联系我们',
+        'phone-label': '📞 电话:',
+        'email-label': '📧 电子邮件:',
+        'hq-label': '📍 总部:',
+        'footer-copyright': '亚洲狮保护。保留所有权利。',
+        'link-privacy': '隐私政策',
+        'link-terms': '使用条款',
+        'link-support': '支持我们',
+        'h2-login': '会员登录',
+        'login-email-label': '电子邮件:',
+        'login-pass-label': '密码:',
+        'input-pass-placeholder': '密码',
+        'btn-secure-login': '安全登录',
+        'link-forgot-pass': '忘记密码?',
+        'p-no-account': '还没有账户?',
+        'link-signup-today': '立即注册',
+        'h2-signup': '创建账户',
+        'signup-name-label': '姓名:',
+        'signup-email-label': '电子邮件:',
+        'signup-pass-label': '密码:',
+        'input-create-pass-placeholder': '创建安全密码',
+        'btn-join-community': '加入社区',
+        'p-already-member': '已经是会员?',
+        'link-login-now': '登录',
+      },
+      // HINDI (hi) - NEW
+      'hi': {
+        'page-title': 'एशियाई शेर - संरक्षण लैंडिंग पेज (2025 डिज़ाइन)',
+        'nav-species': 'प्रजाति',
+        'nav-about': 'हमारे बारे में',
+        'nav-work': 'हमारा कार्य',
+        'nav-involved': 'शामिल हों',
+        'btn-signup': 'साइन अप करें',
+        'btn-login': 'लॉग इन करें',
+        'btn-donate': 'दान करें',
+        'lang-select-label': 'भाषा चुनें',
+        'hero-headline': 'राजसी एशियाई शेर',
+        'hero-status-label': 'स्थिति:',
+        'hero-status-value': 'गंभीर रूप से लुप्तप्राय',
+        'p-hero-text': '**एशियाई शेर**, एक गंभीर रूप से लुप्तप्राय प्रजाति है, जो केवल भारत के गिर वन के भीतर ही जीवित है। हमारा मिशन अथक वैश्विक संरक्षण के माध्यम से इस शानदार जीव के भविष्य को सुरक्षित करना है।',
+        'btn-explore': 'प्रजाति का अन्वेषण करें',
+        'video-link': 'अफ्रीकी शेर वीडियो देखें',
+        'h2-species': 'प्रजाति प्रोफ़ाइल',
+        'p-species-text': '**पैंथेरा लियो पर्सिका** एशियाई शेर की अंतिम जीवित आबादी है, जो विशेष रूप से गिर राष्ट्रीय वन उद्यान तक ही सीमित है। इस अद्वितीय उप-प्रजाति की सुरक्षा वैश्विक जैव विविधता के लिए सर्वोपरि है। (स्रोत: छवि संदर्भ)',
+        'h2-about': 'हमारी प्रतिबद्धता',
+        'p-about-text': 'हम एक **समर्पित वैश्विक संरक्षण संगठन** हैं जो गंभीर रूप से लुप्तप्राय प्रजातियों और उनके नाजुक पारिस्थितिक तंत्र की सुरक्षा के लिए प्रतिबद्ध है। हमारी रणनीति स्थानीय समुदायों को सशक्त बनाने के साथ टिकाऊ प्रथाओं को एकीकृत करती है।',
+        'h2-work': 'क्षेत्र पहल',
+        'p-work-text': 'हमारी **मुख्य पहल** में गहन पारिस्थितिक अनुसंधान, **पर्यावास सुरक्षा** के लिए एंटी-शिकार इकाइयों की स्थापना और प्रबंधन, और शिक्षा कार्यक्रमों के माध्यम से **सामुदायिक प्रबंधन** को बढ़ावा देना शामिल है। हम एशियाई शेर के लिए एक सुरक्षित भविष्य का निर्माण कर रहे हैं।',
+        'h2-involved': 'हमारे गर्व में शामिल हों',
+        'p-involved-text': 'आपकी भागीदारी हमारी सफलता को आगे बढ़ाती है। एक मूर्त प्रभाव डालने के लिए **हमारे गर्व में शामिल हों**: अपने कौशल का **स्वयंसेवा** करें, सोशल मीडिया पर **समर्थक** बनें, या क्षेत्र संचालन को निधि देने के लिए **दान करें**। आज ही वन्यजीवों की सुरक्षा में हमारी मदद करें।',
+        'h2-donate': 'हमारे मिशन को बढ़ावा दें',
+        'p-donate-text': 'प्रत्येक योगदान हमारे मिशन को बढ़ावा देता है। आपका धन सीधे **महत्वपूर्ण अनुसंधान**, **बचाव कार्यों**, और एशियाई शेर और अन्य प्रजातियों के लिए **जमीनी स्तर पर आवास रक्षा** की ओर जाता है।',
+        'input-name-placeholder': 'पूरा नाम',
+        'input-email-placeholder': 'ईमेल पता',
+        'input-amount-placeholder': 'प्रतिज्ञा राशि ($)',
+        'input-message-placeholder': 'समर्थन का संदेश (वैकल्पिक)',
+        'btn-pledge': 'प्रतिज्ञा करें और दान दें',
+        'h3-contact': 'हमसे जुड़ें',
+        'phone-label': '📞 फ़ोन:',
+        'email-label': '📧 ईमेल:',
+        'hq-label': '📍 मुख्यालय:',
+        'footer-copyright': 'एशियाई शेर संरक्षण। सभी अधिकार सुरक्षित।',
+        'link-privacy': 'गोपनीयता नीति',
+        'link-terms': 'उपयोग की शर्तें',
+        'link-support': 'हमारा समर्थन करें',
+        'h2-login': 'सदस्य लॉगिन',
+        'login-email-label': 'ईमेल:',
+        'login-pass-label': 'पासवर्ड:',
+        'input-pass-placeholder': 'पासवर्ड',
+        'btn-secure-login': 'सुरक्षित लॉग इन',
+        'link-forgot-pass': 'पासवर्ड भूल गए?',
+        'p-no-account': 'खाता नहीं है?',
+        'link-signup-today': 'आज ही साइन अप करें',
+        'h2-signup': 'खाता बनाएं',
+        'signup-name-label': 'नाम:',
+        'signup-email-label': 'ईमेल:',
+        'signup-pass-label': 'पासवर्ड:',
+        'input-create-pass-placeholder': 'सुरक्षित पासवर्ड बनाएं',
+        'btn-join-community': 'समुदाय में शामिल हों',
+        'p-already-member': 'पहले से ही सदस्य हैं?',
+        'link-login-now': 'लॉग इन करें',
+      },
+      // ARABIC (ar) - NEW
+      'ar': {
+        'page-title': 'الأسد الآسيوي - صفحة هبوط للحفاظ على البيئة (تصميم 2025)',
+        'nav-species': 'الأنواع',
+        'nav-about': 'حولنا',
+        'nav-work': 'عملنا',
+        'nav-involved': 'شارك معنا',
+        'btn-signup': 'اشتراك',
+        'btn-login': 'تسجيل الدخول',
+        'btn-donate': 'تبرع',
+        'lang-select-label': 'اختر اللغة',
+        'hero-headline': 'الأسد الآسيوي المهيب',
+        'hero-status-label': 'الحالة:',
+        'hero-status-value': 'مهدد بالانقراض بشدة',
+        'p-hero-text': 'إن **الأسد الآسيوي**، وهو نوع مهدد بالانقراض بشدة، لا يعيش إلا في غابة جير في الهند. مهمتنا هي تأمين مستقبل هذا المخلوق الرائع من خلال الحفاظ العالمي الدؤوب.',
+        'btn-explore': 'استكشاف الأنواع',
+        'video-link': 'شاهد فيديو الأسد الأفريقي',
+        'h2-species': 'ملف تعريف الأنواع',
+        'p-species-text': 'إن **Panthera leo persica** هو آخر سلالة باقية من الأسد الآسيوي، ومحصور حصريًا في متنزه غابة جير الوطني. حماية هذه السلالة الفريدة أمر بالغ الأهمية للتنوع البيولوجي العالمي. (المصدر: مرجع الصورة)',
+        'h2-about': 'التزامنا',
+        'p-about-text': 'نحن **منظمة عالمية مكرسة للحفاظ على البيئة** وملتزمة بحماية الأنواع المهددة بالانقراض بشدة وأنظمتها البيئية الهشة. تتضمن استراتيجيتنا ممارسات مستدامة مع تمكين المجتمعات المحلية.',
+        'h2-work': 'المبادرات الميدانية',
+        'p-work-text': 'تشمل **مبادراتنا الأساسية** الأبحاث البيئية المكثفة، وإنشاء وإدارة وحدات مكافحة الصيد الجائر من أجل **أمن الموائل**، وتعزيز **الإشراف المجتمعي** من خلال البرامج التعليمية. نحن نبني مستقبلًا آمنًا للأسد الآسيوي.',
+        'h2-involved': 'انضم إلى قطيعنا',
+        'p-involved-text': 'مشاركتك تدفع نجاحنا. **انضم إلى قطيعنا** لإحداث تأثير ملموس: **تطوع** بمهاراتك، كن **مدافعًا** على وسائل التواصل الاجتماعي، أو **تبرع** لتمويل العمليات الميدانية. ساعدنا في حماية الحياة البرية اليوم.',
+        'h2-donate': 'دعم مهمتنا',
+        'p-donate-text': 'كل مساهمة تدعم مهمتنا. تذهب أموالك مباشرة نحو **البحث الحيوي** و**عمليات الإنقاذ** و**الدفاع عن الموائل على الأرض** للأسد الآسيوي والأنواع الأخرى.',
+        'input-name-placeholder': 'الاسم الكامل',
+        'input-email-placeholder': 'عنوان البريد الإلكتروني',
+        'input-amount-placeholder': 'مبلغ التعهد ($)',
+        'input-message-placeholder': 'رسالة دعم (اختياري)',
+        'btn-pledge': 'تعهد وتبرع',
+        'h3-contact': 'تواصل معنا',
+        'phone-label': '📞 الهاتف:',
+        'email-label': '📧 البريد الإلكتروني:',
+        'hq-label': '📍 المقر الرئيسي:',
+        'footer-copyright': 'الحفاظ على الأسد الآسيوي. جميع الحقوق محفوظة.',
+        'link-privacy': 'سياسة الخصوصية',
+        'link-terms': 'شروط الاستخدام',
+        'link-support': 'ادعمنا',
+        'h2-login': 'تسجيل دخول الأعضاء',
+        'login-email-label': 'البريد الإلكتروني:',
+        'login-pass-label': 'كلمة المرور:',
+        'input-pass-placeholder': 'كلمة المرور',
+        'btn-secure-login': 'تسجيل دخول آمن',
+        'link-forgot-pass': 'هل نسيت كلمة المرور؟',
+        'p-no-account': 'ليس لديك حساب؟',
+        'link-signup-today': 'سجل الآن',
+        'h2-signup': 'إنشاء حساب',
+        'signup-name-label': 'الاسم:',
+        'signup-email-label': 'البريد الإلكتروني:',
+        'signup-pass-label': 'كلمة المرور:',
+        'input-create-pass-placeholder': 'إنشاء كلمة مرور آمنة',
+        'btn-join-community': 'انضم إلى المجتمع',
+        'p-already-member': 'هل أنت عضو بالفعل؟',
+        'link-login-now': 'تسجيل الدخول',
+      },
+      // PORTUGUESE (pt) - NEW
+      'pt': {
+        'page-title': 'Leão Asiático - Página de Conservação (Design 2025)',
+        'nav-species': 'Espécies',
+        'nav-about': 'Sobre Nós',
+        'nav-work': 'Nosso Trabalho',
+        'nav-involved': 'Envolva-se',
+        'btn-signup': 'Cadastre-se',
+        'btn-login': 'Entrar',
+        'btn-donate': 'Doe',
+        'lang-select-label': 'Selecionar Idioma',
+        'hero-headline': 'O Majestoso Leão Asiático',
+        'hero-status-label': 'Status:',
+        'hero-status-value': 'Criticamente Ameaçado',
+        'p-hero-text': 'O **Leão Asiático**, uma espécie criticamente ameaçada, sobrevive apenas na Floresta de Gir, na Índia. Nossa missão é garantir o futuro desta magnífica criatura através de uma conservação global incessante.',
+        'btn-explore': 'Explorar a Espécie',
+        'video-link': 'Assistir Vídeo do Leão Africano',
+        'h2-species': 'Perfil da Espécie',
+        'p-species-text': 'O **Panthera leo persica** é a última população sobrevivente do Leão Asiático, confinada exclusivamente ao Parque Nacional da Floresta de Gir. Proteger esta subespécie única é de suma importância para a biodiversidade global. (Fonte: Referência da Imagem)',
+        'h2-about': 'Nosso Compromisso',
+        'p-about-text': 'Somos uma **organização de conservação global dedicada** a salvaguardar espécies criticamente ameaçadas e seus ecossistemas frágeis. Nossa estratégia integra práticas sustentáveis com o empoderamento das comunidades locais.',
+        'h2-work': 'Iniciativas de Campo',
+        'p-work-text': 'Nossas **principais iniciativas** abrangem pesquisa ecológica intensiva, estabelecimento e gestão de unidades anti-caça furtiva para **segurança do habitat**, e fomento da **administração comunitária** por meio de programas de educação. Estamos construindo um futuro seguro para o Leão Asiático.',
+        'h2-involved': 'Junte-se ao Nosso Grupo',
+        'p-involved-text': 'Seu envolvimento impulsiona nosso sucesso. **Junte-se ao nosso grupo** para causar um impacto tangível: **Voluntarie** suas habilidades, torne-se um **Defensor** nas redes sociais ou **Doe** para financiar operações de campo. Ajude-nos a proteger a vida selvagem hoje.',
+        'h2-donate': 'Impulsione Nossa Missão',
+        'p-donate-text': 'Cada contribuição impulsiona nossa missão. Seus fundos são direcionados para **pesquisa crítica**, **operações de resgate** e **defesa do habitat no local** para o Leão Asiático e outras espécies.',
+        'input-name-placeholder': 'Nome Completo',
+        'input-email-placeholder': 'Endereço de E-mail',
+        'input-amount-placeholder': 'Valor da Doação ($)',
+        'input-message-placeholder': 'Uma mensagem de apoio (Opcional)',
+        'btn-pledge': 'Prometer e Doar',
+        'h3-contact': 'Conecte-se Conosco',
+        'phone-label': '📞 Telefone:',
+        'email-label': '📧 E-mail:',
+        'hq-label': '📍 Sede:',
+        'footer-copyright': 'Conservação do Leão Asiático. Todos os direitos reservados.',
+        'link-privacy': 'Política de Privacidade',
+        'link-terms': 'Termos de Uso',
+        'link-support': 'Apoie-nos',
+        'h2-login': 'Login de Membros',
+        'login-email-label': 'E-mail:',
+        'login-pass-label': 'Senha:',
+        'input-pass-placeholder': 'Senha',
+        'btn-secure-login': 'Entrar com Segurança',
+        'link-forgot-pass': 'Esqueceu a Senha?',
+        'p-no-account': 'Não tem uma conta?',
+        'link-signup-today': 'Cadastre-se Hoje',
+        'h2-signup': 'Criar Conta',
+        'signup-name-label': 'Nome:',
+        'signup-email-label': 'E-mail:',
+        'signup-pass-label': 'Senha:',
+        'input-create-pass-placeholder': 'Criar Senha Segura',
+        'btn-join-community': 'Juntar-se à Comunidade',
+        'p-already-member': 'Já é membro?',
+        'link-login-now': 'Entrar',
+      },
+    };
+
+    // --- 2. JAVASCRIPT TRANSLATION LOGIC ---
+
+    // Function to handle the actual translation across the entire page
+    function applyTranslation(langCode) {
+        const dictionary = translations[langCode];
+        if (!dictionary) return;
+
+        // 1. Update the HTML language and direction attributes for accessibility and RTL layout
+        document.documentElement.setAttribute('lang', langCode);
+        if (langCode === 'ar') {
+            document.documentElement.setAttribute('dir', 'rtl');
+        } else {
+            document.documentElement.removeAttribute('dir');
+        }
+
+        // 2. Update all elements with a data-i18n-key
+        const elements = document.querySelectorAll('[data-i18n-key]');
+        elements.forEach(el => {
+            const key = el.getAttribute('data-i18n-key');
+            let text = dictionary[key];
+
+            if (text) {
+                // Handle bolding (markdown conversion for simplicity)
+                text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+                // Check if the element is an input/placeholder (uses the placeholder attribute)
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.setAttribute('placeholder', text);
+                } else if (key === 'page-title') {
+                    // Handle the document title
+                    document.title = text;
+                }
+                else {
+                    // Update innerHTML for standard elements (allows for <strong> tags)
+                    el.innerHTML = text;
+                }
+            }
+        });
+
+        // 3. Clear success message (as it contains interpolated English text)
+        document.getElementById('successMsg').textContent = '';
+        document.getElementById('successMsg').style.display = 'none';
+
+        console.log(`Successfully applied translation for language code: ${langCode}.`);
+    }
+
+    // Initialize page with the selected language on load (English default)
+    document.addEventListener('DOMContentLoaded', () => {
+        applyTranslation('en');
+    });
+    
+    // Function called by the SELECT dropdown
+    function changeLanguage(langCode) {
+        applyTranslation(langCode);
+    }
+    
+    // --- 3. OTHER HELPER FUNCTIONS (Kept from before) ---
+
+    function toggleMenu() {
+        const navLinks = document.querySelector('.nav-links');
+        navLinks.classList.toggle('active');
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        const successMsg = document.getElementById('successMsg');
+        const amount = document.getElementById('amount').value;
+        // NOTE: For a fully translated app, this message would need translation logic based on the current langCode.
+        successMsg.textContent = `Success! Thank you for your generous pledge of $${amount}. A confirmation has been sent to your email.`;
+        successMsg.style.display = 'block';
+        document.getElementById('donationForm').reset();
+        return false;
+    }
+
+    function openModal(modalId) {
+        document.getElementById(modalId).style.display = 'flex';
+        document.body.classList.add('modal-open'); 
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+        document.body.classList.remove('modal-open');
+    }
+
+    function switchModal(closeId, openId) {
+        closeModal(closeId);
+        openModal(openId);
+    }
+
+    function handleLogin(event) {
+        event.preventDefault();
+        alert("Log In functionality placeholder: Authentication request sent to server.");
+        closeModal('login-modal');
+        document.getElementById('loginForm').reset();
+    }
+
+    function handleSignup(event) {
+        event.preventDefault();
+        alert("Sign Up functionality placeholder: Account creation request sent to server.");
+        closeModal('signup-modal');
+        document.getElementById('signupForm').reset();
+    }
+    
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal-overlay')) {
+            event.target.style.display = 'none';
+            document.body.classList.remove('modal-open');
+        }
+    }
+  </script>
+</body>
+</html>

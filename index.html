@@ -1,133 +1,596 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asiatic Lion - Animation Landing Page</title>
-  <link rel="stylesheet" href="index.css" />
+  <title data-i18n-key="page-title">Abdusalim - Simple Portfolio</title>
+  <script src="index.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#007BFF', 
+            'secondary-text': '#AAAAAA',
+            'background-dark': '#1E1E1E', 
+            'card-background': '#2D2D2D',
+            'text-light': '#F8F9FA',
+          },
+        },
+      },
+    }
+  </script>
+  
+  <style>
+   
+    :root {
+      --header-height: 70px;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background-color: #1E1E1E;
+      color: #F8F9FA; 
+      line-height: 1.6;
+    }
+    
+    html[dir="rtl"] {
+      text-align: right;
+    }
+    html[dir="rtl"] .rtl-flip-flex {
+        flex-direction: row-reverse;
+    }
+    html[dir="rtl"] ul {
+        padding-right: 20px;
+        padding-left: 0;
+    }
+
+    input, textarea {
+        background-color: #1E1E1E !important;
+        border: 1px solid #4B5563 !important;
+        color: #F8F9FA !important;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    input:focus, textarea:focus {
+        border-color: #007BFF !important;
+        box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.5) !important; /* Tailwind ring-primary */
+    }
+
+    /* Mobile Menu Toggle */
+    .nav-links {
+        transition: all 0.3s ease-in-out;
+    }
+    @media (max-width: 768px) {
+        .nav-links {
+            display: none;
+            position: absolute;
+            top: var(--header-height);
+            left: 0;
+            right: 0;
+            background-color: #1E1E1E;
+            border-top: 1px solid #3A3A3A;
+            padding: 20px 0;
+            z-index: 999;
+        }
+        .nav-links.active {
+            display: flex;
+        }
+        html[dir="rtl"] .nav-links {
+            left: auto;
+            right: 0;
+        }
+    }
+  </style>
 </head>
-<body>
-  <header>
-    <nav>
-      <h2 class="logo">Abdusalim</h2>
-      <ul class="nav-links">
-        <li><a href="#species">Species</a></li>
-        <li><a href="#about">About Us</a></li>
-        <li><a href="#work">Our Work</a></li>
-        <li><a href="#involved">Get Involved</a></li>
-        <li><a href="#donate" class="btn">Donate</a></li>
+<body class="bg-background-dark text-text-light">
+  
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-background-dark/95 backdrop-blur-sm shadow-lg border-b border-gray-700">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-[70px] rtl-flip-flex"> 
+      <h2 class="text-2xl font-bold text-primary">Abdusalim</h2>
+      
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links hidden md:flex space-x-4 rtl-flip-flex">
+        <li><a href="#home" data-i18n-key="nav-home" class="py-2 px-3 hover:text-primary rounded-md transition duration-200">Home</a></li>
+        <li><a href="#about-me" data-i18n-key="nav-about" class="py-2 px-3 hover:text-primary rounded-md transition duration-200">About Me</a></li>
+        <li><a href="#skills" data-i18n-key="nav-skills" class="py-2 px-3 hover:text-primary rounded-md transition duration-200">Skills</a></li>
+        <li><a href="#projects" data-i18n-key="nav-projects" class="py-2 px-3 hover:text-primary rounded-md transition duration-200">Projects</a></li>
+        <li><a href="#contact" data-i18n-key="nav-contact" class="py-2 px-3 hover:text-primary rounded-md transition duration-200">Contact</a></li>
       </ul>
-      <div class="menu-icon" onclick="toggleMenu()">☰</div>
+      
+      <!-- Actions and Mobile Menu -->
+      <div class="flex items-center space-x-4 rtl-flip-flex">
+        <div class="language-switcher">
+          <select id="language-select" onchange="changeLanguage(this.value)" aria-label="Language Selector" title="Select your preferred language" class="p-2 rounded-lg bg-card-background border border-gray-600 focus:ring-1 focus:ring-primary cursor-pointer">
+            <option value="en" selected>English</option>
+            <option value="es">Español</option>
+            <option value="ar">العربية</option>
+          </select>
+        </div>
+        <a href="#contact" class="hidden md:block bg-primary text-background-dark font-semibold py-2 px-4 rounded-lg shadow-md hover:bg-blue-600 transition duration-300" data-i18n-key="btn-get-in-touch">Get In Touch</a>
+        
+        <!-- Mobile Menu Icon -->
+        <button class="md:hidden text-2xl text-primary p-2" onclick="toggleMenu()">
+          <span class="menu-icon">☰</span>
+        </button>
+      </div>
+      
+      <!-- Mobile Nav Links (hidden by default) -->
+      <ul class="nav-links flex flex-col md:hidden w-full absolute left-0 right-0 text-center space-y-2 py-4 shadow-xl z-40">
+        <li><a href="#home" data-i18n-key="nav-home" class="block py-2 hover:bg-card-background transition duration-200">Home</a></li>
+        <li><a href="#about-me" data-i18n-key="nav-about" class="block py-2 hover:bg-card-background transition duration-200">About Me</a></li>
+        <li><a href="#skills" data-i18n-key="nav-skills" class="block py-2 hover:bg-card-background transition duration-200">Skills</a></li>
+        <li><a href="#projects" data-i18n-key="nav-projects" class="block py-2 hover:bg-card-background transition duration-200">Projects</a></li>
+        <li><a href="#contact" data-i18n-key="nav-contact" class="block py-2 hover:bg-card-background transition duration-200">Contact</a></li>
+      </ul>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-text">
-      <h1>Asiatic & african-lion<span></span></h1>
-      <p>Status: <strong>Endangered</strong></p>
-      <p> <br>The majestic Asiatic lion is found only in the 
-        Gir Forest of India. Conservation efforts are 
-        ongoing to protect this rare species. <br></p>
-      <button class="learn-more" onclick="scrollToSection('species')"> <a href="https://unsplash.com/s/photos/lion
-        "> Learn More</button>
-    </div>
-    <div class="hero-image">
-      <img src="l.jpeg" alt="Asiatic Lion" />
-      <a href="
-https://youtu.be/pUKoepUtOKw">african-lion</a>
-    </div>
-  </section>
+  <main>
+    <!-- 1. HOME SECTION -->
+    <section id="home" class="min-h-screen flex items-center justify-center text-center bg-gray-800 bg-[url('https://picsum.photos/1600/1000')] bg-cover bg-center bg-blend-multiply bg-opacity-70">
+      <div class="p-8 max-w-4xl">
+        <h1 data-i18n-key="home-headline" class="text-4xl sm:text-6xl font-extrabold mb-4 animate-fadeIn">Hello, I'm Abdusalim.</h1>
+        <h3 data-i18n-key="home-subtitle" class="text-xl sm:text-2xl text-secondary-text mb-8 animate-fadeIn delay-200">A Passionate Web Developer & Designer.</h3>
+        <a href="#projects" class="inline-block bg-primary text-background-dark font-bold py-3 px-8 rounded-lg shadow-xl hover:bg-blue-600 transition duration-300 transform hover:scale-105" data-i18n-key="btn-view-work">View My Work</a>
+      </div>
+    </section>
+    
+    <!-- 2. ABOUT ME SECTION -->
+    <section id="about-me" class="py-20 md:py-28 bg-background-dark">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 data-i18n-key="h2-about" class="text-3xl sm:text-4xl font-bold mb-10 text-primary">About Me 🙋‍♂️</h2>
+        <div class="space-y-6 text-lg text-gray-300">
+          <p data-i18n-key="p-about-1">
+            I am a **Full-Stack Developer** based in Kigali, Rwanda, with a focus on creating modern, scalable, and user-friendly web applications. 
+            My expertise lies in translating complex requirements into elegant code solutions, primarily using the MERN stack (MongoDB, Express, React, Node.js). 
+          </p>
+          <p data-i18n-key="p-about-2">
+            I thrive in collaborative environments and am committed to continuous learning, always adopting the latest industry best practices. My goal is to build digital experiences that are not only functional but truly delightful for the end-user. Let's build something amazing together!
+          </p>
+        </div>
+      </div>
+    </section>
 
-  <section id="species" class="section">
-    <div class="text-box">
-      <h2>Species</h2>
-      <p>The Asiatic Lion (<em>Panthera ,leo 
-        persica</em>) lives only in India’s
-         Gir Forest. Conservation is crucial
-          for its survival. <a href="https://www.freepik.com/free-
-          photos-vectors/lion/2#uuid=a35e8537
-          -6110-496e-8439-8dfd9dc38f3c">acion Lion</a> <br>
-        <a href="page.html">📍@</a></p>
-    </div>
-    <div class="image-box">
-      <img src="g.jpeg" alt="Species" />
-    </div>
-  </section>
+    <!-- 3. SKILLS SECTION -->
+    <section id="skills" class="py-20 md:py-28 bg-card-background">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 data-i18n-key="h2-skills" class="text-3xl sm:text-4xl font-bold mb-12 text-center text-primary">Technical Skills 💻</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <div class="p-6 bg-background-dark rounded-xl shadow-lg border border-gray-700">
+            <h4 data-i18n-key="skill-frontend-title" class="text-xl font-semibold mb-4 text-primary">Frontend Development</h4>
+            <ul class="list-disc list-inside space-y-2 text-gray-300">
+              <li>HTML5, CSS3 (Sass, Less)</li>
+              <li>JavaScript (ES6+)</li>
+              <li>React, Next.js, Vue.js</li>
+              <li data-i18n-key="skill-frontend-list-4">Responsive Design & UI/UX</li>
+            </ul>
+          </div>
+          
+          <div class="p-6 bg-background-dark rounded-xl shadow-lg border border-gray-700">
+            <h4 data-i18n-key="skill-backend-title" class="text-xl font-semibold mb-4 text-primary">Backend Development</h4>
+            <ul class="list-disc list-inside space-y-2 text-gray-300">
+              <li data-i18n-key="skill-backend-list-1">Node.js & Express.js</li>
+              <li data-i18n-key="skill-backend-list-2">Python (Django/Flask)</li>
+              <li data-i18n-key="skill-backend-list-3">RESTful APIs & GraphQL</li>
+              <li data-i18n-key="skill-backend-list-4">Authentication (OAuth, JWT)</li>
+            </ul>
+          </div>
+          
+          <div class="p-6 bg-background-dark rounded-xl shadow-lg border border-gray-700">
+            <h4 data-i18n-key="skill-tools-title" class="text-xl font-semibold mb-4 text-primary">Databases & Tools</h4>
+            <ul class="list-disc list-inside space-y-2 text-gray-300">
+              <li>MongoDB & PostgreSQL</li>
+              <li>Git & GitHub/GitLab</li>
+              <li data-i18n-key="skill-tools-list-3">AWS / Google Cloud</li>
+              <li data-i18n-key="skill-tools-list-4">Docker & Kubernetes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
- 
-  <section id="about" class="section reverse">
-    <div class="text-box">
-      <h2>About Us</h2>
-      <p>We are a wildlife <br>conservation group 
-        committed to saving endangered species 
-        and protecting their natural habitats.  <a href="https://www.freepik.com/free-
-          photos-vectors/lion/2#uuid=a35e8537
-          -6110-496e-8439-8dfd9dc38f3c">acion Lion</a> <br>
-      <a href="page.html">@📍</a></p>
-    </div>
-    <div class="image-box">
-      <img src="o.jpeg" alt="About Us" />
-    </div>
-  </section>
-  <section id="work" class="section">
-    <div class="text-box">
-      <h2>Our Work</h2>
-      <p>Our mission includes research, habitat 
-        protection, and community education to 
-        ensure the future of the Asiatic Lion.  <a href="https://www.freepik.com/free-
-          photos-vectors/lion/2#uuid=a35e8537
-          -6110-496e-8439-8dfd9dc38f3c">african-lion</a> <br>
-      <a href="page.html">📍@</a></p>
-    </div>
-    <div class="image-box">
-      <img src="w.jpeg" alt="Our Work" />
-    </div>
-  </section>
+    <!-- 4. PROJECTS SECTION -->
+    <section id="projects" class="py-20 md:py-28 bg-background-dark">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 data-i18n-key="h2-projects" class="text-3xl sm:text-4xl font-bold mb-6 text-center text-primary">My Recent Projects 💡</h2>
+        <p data-i18n-key="p-projects-intro" class="text-lg text-secondary-text mb-12 text-center">A selection of projects demonstrating my commitment to full-stack development and quality user experience.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Project Card 1 -->
+          <div class="bg-card-background rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+            <img src="https://placehold.co/350x200/2D2D2D/F8F9FA?text=E-Commerce" alt="E-Commerce Platform Thumbnail" loading="lazy" class="w-full h-48 object-cover"/>
+            <div class="p-6 space-y-3">
+              <h4 data-i18n-key="project-1-title" class="text-xl font-semibold">E-Commerce Platform</h4>
+              <p data-i18n-key="project-1-desc" class="text-gray-400 text-sm">A full-featured shopping cart built with React and Node/Express.</p>
+              <a href="https://www.shopify.com/uk/plus/enterprise-ecomme" target="_blank" class="inline-block bg-secondary-text text-background-dark font-semibold py-2 px-4 rounded-lg text-sm hover:bg-gray-400 transition duration-300" data-i18n-key="btn-view-demo">View Demo</a>
+            </div>
+          </div>
+          
+          <!-- Project Card 2 -->
+          <div class="bg-card-background rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+            <img src="https://placehold.co/350x200/2D2D2D/F8F9FA?text=Chat+App" alt="Real-Time Chat App Thumbnail" loading="lazy" class="w-full h-48 object-cover" />
+            <div class="p-6 space-y-3">
+              <h4 data-i18n-key="project-2-title" class="text-xl font-semibold">Real-Time Chat App</h4>
+              <p data-i18n-key="project-2-desc" class="text-gray-400 text-sm">Uses WebSockets for instant messaging between users.</p>
+              <a href="https://www.social.plus/chat?kw=stream" target="_blank" class="inline-block bg-secondary-text text-background-dark font-semibold py-2 px-4 rounded-lg text-sm hover:bg-gray-400 transition duration-300" data-i18n-key="btn-view-code">View Code</a>
+            </div>
+          </div>
+          
+          <!-- Project Card 3 -->
+          <div class="bg-card-background rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300">
+            <img src="https://placehold.co/350x200/2D2D2D/F8F9FA?text=Dashboard" alt="Data Visualization Dashboard Thumbnail" loading="lazy" class="w-full h-48 object-cover" />
+            <div class="p-6 space-y-3">
+              <h4 data-i18n-key="project-3-title" class="text-xl font-semibold">Data Visualization Dashboard</h4>
+              <p data-i18n-key="project-3-desc" class="text-gray-400 text-sm">A custom dashboard using D3.js to display key metrics.</p>
+              <a href="https://www.factset.com/marketplace/catalog" target="_blank" class="inline-block bg-secondary-text text-background-dark font-semibold py-2 px-4 rounded-lg text-sm hover:bg-gray-400 transition duration-300" data-i18n-key="btn-view-demo-2">View Demo</a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
 
+    <!-- 5. CONTACT SECTION - IMPROVED DESIGN -->
+    <section id="contact" class="py-20 md:py-28 bg-card-background border-t border-gray-700">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 data-i18n-key="h2-contact" class="text-3xl sm:text-4xl font-bold mb-6 text-center text-primary">Contact Me 👋</h2>
+        <p data-i18n-key="p-contact-intro" class="text-lg text-secondary-text mb-12 text-center">
+            I am currently open to new opportunities and collaborations. Let's start a conversation!
+        </p>
+        
+        <!-- Two-Column Layout for Contact -->
+        <div class="flex flex-col lg:flex-row gap-12 bg-background-dark p-8 rounded-2xl shadow-2xl border border-gray-700">
 
-  <section id="involved" class="section reverse">
-    <div class="text-box">
-      <h2>Get Involved</h2>
-      <p>Join hands with us to <br> make a real 
-        difference. Volunteer, spread awareness,
-         or donate to help <br>protect wildlife.  <a href="https://www.freepik.com/free-
-          photos-vectors/lion/2#uuid=a35e8537
-          -6110-496e-8439-8dfd9dc38f3c">acion Lion</a> <br>
-        <a href="page.html">📍@</a></p>
+          <!-- A. Contact Form Column (Wider on Desktop) -->
+          <div class="lg:w-2/3">
+            <h3 class="text-2xl font-semibold mb-6 text-text-light" data-i18n-key="form-title">Send Me a Message</h3>
+            <form id="contactForm" onsubmit="return handleSubmit(event)" class="space-y-5">
+              
+              <input type="text" id="name" data-i18n-key="input-name-placeholder" placeholder="Full Name" required aria-label="Your Name" class="w-full p-3 rounded-lg focus:ring-primary" />
+              <input type="email" id="email" data-i18n-key="input-email-placeholder" placeholder="Email Address" required aria-label="Your Email" class="w-full p-3 rounded-lg focus:ring-primary" />
+              <textarea id="message" data-i18n-key="input-message-placeholder" placeholder="Your Message" required aria-label="Your Message" rows="6" class="w-full p-3 rounded-lg focus:ring-primary"></textarea>
+              
+              <button type="submit" class="w-full bg-primary text-background-dark font-bold py-3 px-6 rounded-lg shadow-md hover:bg-blue-600 transition duration-300 transform hover:scale-[1.01]" data-i18n-key="btn-send-message">Send Message</button>
+            </form>
+            <p class="mt-4 success-msg text-center font-medium" id="successMsg" style="display: none;"></p>
+          </div>
+
+          <!-- B. Contact Info & Social Links Column (One-third width) -->
+          <div class="lg:w-1/3 border-t lg:border-t-0 lg:border-l border-gray-700 lg:pl-8 pt-8 lg:pt-0">
+            <h3 class="text-2xl font-semibold mb-6 text-text-light" data-i18n-key="h3-contact-details">My Details</h3>
+            
+            <div class="space-y-6">
+                <!-- Phone -->
+                <div class="flex items-center space-x-3 rtl-flip-flex">
+                    <span class="text-primary text-2xl">📞</span>
+                    <div class="text-lg">
+                        <p class="font-semibold" data-i18n-key="phone-label">Phone:</p>
+                        <p class="text-gray-400">+250 739 390 715</p>
+                    </div>
+                </div>
+                
+                <!-- Email -->
+                <div class="flex items-center space-x-3 rtl-flip-flex">
+                    <span class="text-primary text-2xl">📧</span>
+                    <div class="text-lg">
+                        <p class="font-semibold" data-i18n-key="email-label">Email:</p>
+                        <p class="text-gray-400">salimabdu759@gmail.com</p>
+                    </div>
+                </div>
+                
+                <!-- Location -->
+                <div class="flex items-center space-x-3 rtl-flip-flex">
+                    <span class="text-primary text-2xl">📍</span>
+                    <div class="text-lg">
+                        <p class="font-semibold" data-i18n-key="location-label">Location:</p>
+                        <p class="text-gray-400">Kigali, Rwanda</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-xl font-semibold mt-10 mb-4 text-text-light" data-i18n-key="social-title">Connect With Me</h4>
+            <div class="flex space-x-4 rtl-flip-flex">
+                <a href="https://www.linkedin.com/" target="_blank" class="text-gray-400 hover:text-blue-500 transition duration-300 transform hover:scale-110" aria-label="LinkedIn">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.535-4 0v5.604h-3v-11h3v1.765c1.395-2.584 7-2.735 7 2.457v6.778z"/></svg>
+                </a>
+                <a href="https://github.com/ABDUSALIMSUBAHIELBASHI?tab=repositories" target="_blank" class="text-gray-400 hover:text-gray-200 transition duration-300 transform hover:scale-110" aria-label="GitHub">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 0C5.373 0 0 5.373 0 12c0 5.303 3.438 9.8 8.207 11.387.6.11.82-.26.82-.577 0-.285-.01-1.04-.01-2.04-3.344.726-4.043-1.612-4.043-1.612-.547-1.387-1.332-1.757-1.332-1.757-1.089-.745.083-.73.083-.73 1.205.085 1.838 1.238 1.838 1.238 1.07 1.835 2.809 1.305 3.493.996.108-.775.42-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.125-.3-.535-1.527.117-3.176 0 0 1.008-.323 3.301 1.23a11.51 11.51 0 016 0c2.293-1.553 3.3-1.23 3.3-1.23.652 1.649.243 2.876.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.801 5.625-5.474 5.923.43.37.82 1.12.82 2.253 0 1.605-.015 2.899-.015 3.287 0 .317.219.69.825.577C20.563 21.8 24 17.303 24 12c0-6.627-5.373-12-12-12z" clip-rule="evenodd"/></svg>
+                </a>
+                <a href="https://en.wikipedia.org/wiki/Twitter" target="_blank" class="text-gray-400 hover:text-cyan-400 transition duration-300 transform hover:scale-110" aria-label="Twitter">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.848L4.254 22H1.054l7.635-8.736L1.51 2.25h3.815l4.636 6.1L15.356 2.25h2.888zM6.575 18.969L2.8 3.542h3.352l7.106 10.395 5.86-10.395h3.456l-7.51 11.23L22.28 20.457h-3.32l-5.69-8.4L6.575 18.969z"/></svg>
+                </a>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-background-dark py-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-secondary-text">
+      <p class="copyright mb-4 md:mb-0" data-i18n-key="footer-copyright">
+        &copy; 2025 Abdusalim - Simple Portfolio. All rights reserved.
+      </p>
+      <div class="footer-links flex space-x-6">
+        <a href="https://www.linkedin.com/" target="_blank" class="hover:text-primary transition duration-200">LinkedIn</a>
+        <a href="https://github.com/ABDUSALIMSUBAHIELBASHI?tab=repositories" target="_blank" class="hover:text-primary transition duration-200">GitHub</a>
+        <a href="https://en.wikipedia.org/wiki/Twitter" target="_blank" class="hover:text-primary transition duration-200">Twitter</a>
+      </div>
     </div>
-    <div class="image-box">
-      <img src="l.jpeg" alt="Get Involved" />
-    </div>
-  </section>
-
-  <section id="donate" class="form-section">
-    <h2>Support Our Cause</h2>
-    <p>Your contribution <br> directly helps conserve
-       endangered species <br> like the Asiatic Lion.  <a href="https://www.freepik.com/free-
-          photos-vectors/lion/2#uuid=a35e8537
-          -6110-496e-8439-8dfd9dc38f3c">african-lion</a> <br>
-      <a href="page.html">@📍</a></p>
-    <form id="donationForm" onsubmit="return handleSubmit(event)">
-      <input type="text" id="name" placeholder="Your Name" required />
-      <input type="email" id="email" placeholder="Your Email" required />
-      <input type="number" id="amount" placeholder="Donation Amount ($)" required />
-      <textarea id="message" placeholder="Your Message"></textarea>
-      <button type="submit" class="btn">Donate Now</button>
-    </form>
-    <p class="success-msg" id="successMsg"></p>
-
-    <div class="contact-info">
-      <p><strong>📞 Phone:</strong> +250 739 390 715</p>
-      <p><strong>📧 Email:</strong> salimabdu759@gmail.com</p>
-      <p><strong>📍 Location:</strong> <Br>© 2025 Abdusalim </Br>Kigali, Rwanda
-      <a href="page.html">@📍</a></p>
-    </div>
-  </section>
-
-  <footer>
-    <p></p>
   </footer>
 
-  <script src="index.js"></script>
+  <script>
+    // --- JAVASCRIPT LOGIC (I18N, RTL, FORM HANDLER) ---
+
+    const translations = {
+        'en': {
+            'page-title': 'Abdusalim - Simple Portfolio',
+            'nav-home': 'Home',
+            'nav-about': 'About Me',
+            'nav-skills': 'Skills',
+            'nav-projects': 'Projects',
+            'nav-contact': 'Contact',
+            'btn-get-in-touch': 'Get In Touch',
+            'home-headline': 'Hello, I\'m Abdusalim.',
+            'home-subtitle': 'A Passionate Web Developer & Designer.',
+            'btn-view-work': 'View My Work',
+            'h2-about': 'About Me 🙋‍♂️',
+            'p-about-1': 'I am a **Full-Stack Developer** based in Kigali, Rwanda, with a focus on creating modern, scalable, and user-friendly web applications. My expertise lies in translating complex requirements into elegant code solutions, primarily using the MERN stack (MongoDB, Express, React, Node.js).',
+            'p-about-2': 'I thrive in collaborative environments and am committed to continuous learning, always adopting the latest industry best practices. My goal is to build digital experiences that are not only functional but truly delightful for the end-user. Let\'s build something amazing together!',
+            'h2-skills': 'Technical Skills 💻',
+            'skill-frontend-title': 'Frontend Development',
+            'skill-frontend-list-4': 'Responsive Design & UI/UX',
+            'skill-backend-title': 'Backend Development',
+            'skill-backend-list-1': 'Node.js & Express.js',
+            'skill-backend-list-2': 'Python (Django/Flask)',
+            'skill-backend-list-3': 'RESTful APIs & GraphQL',
+            'skill-backend-list-4': 'Authentication (OAuth, JWT)',
+            'skill-tools-title': 'Databases & Tools',
+            'skill-tools-list-3': 'AWS / Google Cloud',
+            'skill-tools-list-4': 'Docker & Kubernetes',
+            'h2-projects': 'My Recent Projects 💡',
+            'p-projects-intro': 'A selection of projects demonstrating my commitment to full-stack development and quality user experience.',
+            'project-1-title': 'E-Commerce Platform',
+            'project-1-desc': 'A full-featured shopping cart built with React and Node/Express.',
+            'project-2-title': 'Real-Time Chat App',
+            'project-2-desc': 'Uses WebSockets for instant messaging between users.',
+            'project-3-title': 'Data Visualization Dashboard',
+            'project-3-desc': 'A custom dashboard using D3.js to display key metrics.',
+            'btn-view-demo': 'View Demo',
+            'btn-view-code': 'View Code',
+            'btn-view-demo-2': 'View Demo',
+            'h2-contact': 'Contact Me 👋',
+            'p-contact-intro': "I am currently open to new opportunities and collaborations. Let's start a conversation!",
+            'form-title': 'Send Me a Message',
+            'input-name-placeholder': 'Full Name',
+            'input-email-placeholder': 'Email Address',
+            'input-message-placeholder': 'Your Message',
+            'btn-send-message': 'Send Message',
+            'h3-contact-details': 'My Details',
+            'phone-label': 'Phone:',
+            'email-label': 'Email:',
+            'location-label': 'Location:',
+            'social-title': 'Connect With Me',
+            'footer-copyright': '© 2025 Abdusalim - Simple Portfolio. All rights reserved.',
+        },
+        'es': {
+            'page-title': 'عبد السلام - Portafolio Simple',
+            'nav-home': 'Inicio',
+            'nav-about': 'Sobre Mí',
+            'nav-skills': 'Habilidades',
+            'nav-projects': 'Proyectos',
+            'nav-contact': 'Contacto',
+            'btn-get-in-touch': 'Contáctame',
+            'home-headline': 'Hola, soy Abdusalim.',
+            'home-subtitle': 'Desarrollador y Diseñador Web Apasionado.',
+            'btn-view-work': 'Ver Mi Trabajo',
+            'h2-about': 'Sobre Mí 🙋‍♂️',
+            'p-about-1': 'Soy un **Desarrollador Full-Stack** con sede en Kigali, Ruanda, enfocado en crear aplicaciones web modernas, escalables y fáciles de usar. Mi experiencia radica en traducir requisitos complejos en soluciones de código elegantes, principalmente utilizando el stack MERN (MongoDB, Express, React, Node.js).',
+            'p-about-2': 'Prospero en entornos colaborativos y estoy comprometido con el aprendizaje continuo, adoptando siempre las últimas mejores prácticas de la industria. Mi objetivo es construir experiencias digitales que no solo sean funcionales sino verdaderamente agradables para el usuario final. ¡Construyamos algo increíble juntos!',
+            'h2-skills': 'Habilidades Técnicas 💻',
+            'skill-frontend-title': 'Desarrollo Frontend',
+            'skill-frontend-list-4': 'Diseño Adaptable y UI/UX',
+            'skill-backend-title': 'Desarrollo Backend',
+            'skill-backend-list-1': 'Node.js y Express.js',
+            'skill-backend-list-2': 'Python (Django/Flask)',
+            'skill-backend-list-3': 'APIs RESTful y GraphQL',
+            'skill-backend-list-4': 'Autenticación (OAuth, JWT)',
+            'skill-tools-title': 'Bases de Datos y Herramientas',
+            'skill-tools-list-3': 'AWS / Google Cloud',
+            'skill-tools-list-4': 'Docker y Kubernetes',
+            'h2-projects': 'Mis Proyectos Recientes 💡',
+            'p-projects-intro': 'Una selección de proyectos que demuestran mi compromiso con el desarrollo full-stack y la experiencia de usuario de calidad.',
+            'project-1-title': 'Plataforma de Comercio Electrónico',
+            'project-1-desc': 'Un carrito de compras completo construido con React y Node/Express.',
+            'project-2-title': 'Aplicación de Chat en Tiempo Real',
+            'project-2-desc': 'Utiliza WebSockets para mensajería instantánea entre usuarios.',
+            'project-3-title': 'Panel de Visualización de Datos',
+            'project-3-desc': 'Un panel personalizado que utiliza D3.js para mostrar métricas clave.',
+            'btn-view-demo': 'Ver Demostración',
+            'btn-view-code': 'Ver Código',
+            'btn-view-demo-2': 'Ver Demostración',
+            'h2-contact': 'Contáctame 👋',
+            'p-contact-intro': "Actualmente estoy abierto a nuevas oportunidades y colaboraciones. ¡Empecemos una conversación!",
+            'form-title': 'Envíame un Mensaje',
+            'input-name-placeholder': 'Nombre Completo',
+            'input-email-placeholder': 'Dirección de Correo',
+            'input-message-placeholder': 'Tu Mensaje',
+            'btn-send-message': 'Enviar Mensaje',
+            'h3-contact-details': 'Mis Detalles',
+            'phone-label': 'Teléfono:',
+            'email-label': 'Correo:',
+            'location-label': 'Ubicación:',
+            'social-title': 'Conéctate Conmigo',
+            'footer-copyright': '© 2025 Abdusalim - Portafolio Simple. Todos los derechos reservados.',
+        },
+        'ar': {
+            'page-title': 'عبد السلام - محفظة بسيطة',
+            'nav-home': 'الرئيسية',
+            'nav-about': 'عني',
+            'nav-skills': 'المهارات',
+            'nav-projects': 'المشاريع',
+            'nav-contact': 'اتصل بي',
+            'btn-get-in-touch': 'تواصل معي',
+            'home-headline': 'أهلاً، أنا عبد السلام.',
+            'home-subtitle': 'مطور ومصمم مواقع متحمس.',
+            'btn-view-work': 'شاهد أعمالي',
+            'h2-about': 'عني 🙋‍♂️',
+            'p-about-1': 'أنا **مطور ويب متكامل** (Full-Stack) مقيم في كيغالي، رواندا، وأركز على بناء تطبيقات ويب حديثة وقابلة للتطوير وسهلة الاستخدام. تكمن خبرتي في ترجمة المتطلبات المعقدة إلى حلول برمجية أنيقة، باستخدام حزمة MERN بشكل أساسي (MongoDB, Express, React, Node.js).',
+            'p-about-2': 'أزدهر في بيئات العمل التعاونية وألتزم بالتعلم المستمر، وأعتمد دائمًا أحدث الممارسات في الصناعة. هدفي هو بناء تجارب رقمية ليست وظيفية فحسب، بل ممتعة حقًا للمستخدم النهائي. لِنَبْنِ شيئًا مذهلاً معًا!',
+            'h2-skills': 'المهارات التقنية 💻',
+            'skill-frontend-title': 'تطوير الواجهة الأمامية',
+            'skill-frontend-list-4': 'تصميم متجاوب وتجربة المستخدم',
+            'skill-backend-title': 'تطوير الواجهة الخلفية',
+            'skill-backend-list-1': 'Node.js و Express.js',
+            'skill-backend-list-2': 'Python (Django/Flask)',
+            'skill-backend-list-3': 'واجهات برمجة تطبيقات RESTful و GraphQL',
+            'skill-backend-list-4': 'المصادقة (OAuth, JWT)',
+            'skill-tools-title': 'قواعد البيانات والأدوات',
+            'skill-tools-list-3': 'AWS / Google Cloud',
+            'skill-tools-list-4': 'Docker و Kubernetes',
+            'h2-projects': 'مشاريعي الحديثة 💡',
+            'p-projects-intro': 'مجموعة مختارة من المشاريع التي تظهر التزامي بالتطوير المتكامل والجودة في تجربة المستخدم.',
+            'project-1-title': 'منصة تجارة إلكترونية',
+            'project-1-desc': 'عربة تسوق كاملة الميزات مبنية باستخدام React و Node/Express.',
+            'project-2-title': 'تطبيق دردشة في الوقت الفعلي',
+            'project-2-desc': 'يستخدم WebSockets للمراسلة الفورية بين المستخدمين.',
+            'project-3-title': 'لوحة تحكم لتصور البيانات',
+            'project-3-desc': 'لوحة تحكم مخصصة تستخدم D3.js لعرض المقاييس الرئيسية.',
+            'btn-view-demo': 'مشاهدة العرض',
+            'btn-view-code': 'مشاهدة الكود',
+            'btn-view-demo-2': 'مشاهدة العرض',
+            'h2-contact': 'اتصل بي 👋',
+            'p-contact-intro': "أنا حاليًا منفتح على فرص وتعاونات جديدة. لنبدأ محادثة!",
+            'form-title': 'أرسل لي رسالة',
+            'input-name-placeholder': 'الاسم الكامل',
+            'input-email-placeholder': 'البريد الإلكتروني',
+            'input-message-placeholder': 'رسالتك',
+            'btn-send-message': 'إرسال الرسالة',
+            'h3-contact-details': 'تفاصيلي',
+            'phone-label': 'الهاتف:',
+            'email-label': 'البريد الإلكتروني:',
+            'location-label': 'الموقع:',
+            'social-title': 'تواصل معي',
+            'footer-copyright': '© 2025 عبد السلام - محفظة بسيطة. جميع الحقوق محفوظة.',
+        },
+    };
+
+    // --- LANGUAGE SWITCHER FUNCTION ---
+    window.changeLanguage = function(lang) {
+        const currentTranslation = translations[lang];
+        if (!currentTranslation) return;
+
+        const htmlElement = document.documentElement;
+        
+        // CRITICAL: Set the direction attribute for RTL CSS rules
+        const dir = (lang === 'ar') ? 'rtl' : 'ltr';
+        htmlElement.setAttribute('dir', dir);
+        htmlElement.setAttribute('lang', lang);
+
+        // Update text content and attributes
+        document.querySelectorAll('[data-i18n-key]').forEach(element => {
+            const key = element.getAttribute('data-i18n-key');
+            if (currentTranslation[key]) {
+                const content = currentTranslation[key];
+                
+                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                    // Update placeholder for input/textarea
+                    element.setAttribute('placeholder', content);
+                } else if (key === 'page-title') {
+                    // Update document title
+                    document.title = content;
+                } else if (element.tagName === 'P') {
+                    // Handle text with possible strong/bold formatting (like in About Me)
+                    // This is a minimal markdown parser for **bold** text
+                    element.innerHTML = content.replace(/\*\*(.*?)\*\*/g, '<strong class="text-primary">$1</strong>');
+                } else {
+                    // Update general text content
+                    element.textContent = content;
+                }
+            }
+        });
+
+        // Reset success/error message display
+        const successMsg = document.getElementById('successMsg');
+        if (successMsg) successMsg.style.display = 'none';
+        
+        localStorage.setItem('portfolioLang', lang);
+    };
+
+    // --- ON LOAD INITIALIZATION & CORE FUNCTIONALITY ---
+    document.addEventListener('DOMContentLoaded', () => {
+        // Apply saved language or default to English
+        const savedLang = localStorage.getItem('portfolioLang') || 'en';
+        const langSelect = document.getElementById('language-select');
+        if (langSelect.querySelector(`option[value="${savedLang}"]`)) {
+            langSelect.value = savedLang;
+        }
+        changeLanguage(savedLang);
+
+        // --- Mobile Menu Toggle (Exposed globally) ---
+        window.toggleMenu = function() {
+            const navLinks = document.querySelector('.nav-links:not(.md\\:flex)'); // Select the mobile nav links
+            const menuIcon = document.querySelector('.menu-icon');
+            
+            navLinks.classList.toggle('active');
+            menuIcon.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        };
+
+        // --- Contact Form Submission Handler (Exposed globally) ---
+        window.handleSubmit = function(event) {
+            event.preventDefault();
+            const lang = localStorage.getItem('portfolioLang') || 'en';
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const successMsg = document.getElementById('successMsg');
+            
+            let errorMsg;
+            let successTemplate;
+
+            // Define messages based on current language
+            if (lang === 'ar') {
+                errorMsg = '❌ الرجاء ملء جميع الحقول المطلوبة.';
+                successTemplate = `✅ شكرًا لك، ${name}! تم إرسال رسالتك. سأعاود الاتصال بك قريبًا.`;
+            } else if (lang === 'es') {
+                errorMsg = '❌ Por favor, rellene todos los campos requeridos.';
+                successTemplate = `✅ Gracias, ${name}! Tu mensaje ha sido enviado. Me pondré en contacto contigo en breve.`;
+            } else { // 'en'
+                errorMsg = '❌ Please fill out all required fields.';
+                successTemplate = `✅ Thank you, ${name}! Your message has been sent. I will get back to you shortly.`;
+            }
+
+
+            if (!name || !email || !message) {
+                successMsg.textContent = errorMsg;
+                successMsg.classList.remove('text-green-500');
+                successMsg.classList.add('text-red-500');
+                successMsg.style.display = 'block';
+                return;
+            }
+
+            // In a real application, you would send this data to a backend server here.
+            console.log('Contact Form Submitted:', { name, email, message });
+
+            successMsg.textContent = successTemplate;
+            successMsg.classList.remove('text-red-500');
+            successMsg.classList.add('text-green-500');
+            successMsg.style.display = 'block';
+            
+            // Clear the form after simulated submission
+            document.getElementById('contactForm').reset();
+        };
+    });
+  </script>
 </body>
 </html>

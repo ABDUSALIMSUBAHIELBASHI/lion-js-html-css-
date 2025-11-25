@@ -1,0 +1,290 @@
+/* --- index.css: Simple Portfolio Styles with RTL Support --- */
+
+/* 1. Global Reset & Typography */
+:root {
+    --primary-color: #007BFF; /* Blue accent */
+    --secondary-color: #AAAAAA; /* Gray for secondary text */
+    --background-dark: #1E1E1E; /* Dark background */
+    --text-light: #F8F9FA; /* Light text */
+    --card-background: #2D2D2D;
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --header-height: 70px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    /* Default LTR direction */
+    direction: ltr; 
+    text-align: left;
+}
+
+/* RTL Specific Styles for Arabic */
+body[lang="ar"] {
+    direction: rtl; 
+    text-align: right;
+}
+
+/* FLIP LAYOUTS FOR RTL */
+body[lang="ar"] header .container {
+    /* Flipping logo and nav-actions position */
+    flex-direction: row-reverse; 
+}
+
+body[lang="ar"] .nav-links {
+    /* Ensures the menu opens correctly in RTL */
+    flex-direction: row-reverse;
+}
+
+body[lang="ar"] .footer-content {
+    /* Flipping footer items */
+    flex-direction: row-reverse;
+}
+
+body[lang="ar"] .footer-content p {
+    text-align: right;
+}
+
+body[lang="ar"] .footer-links a {
+    /* Flipping margin on links */
+    margin-left: 0;
+    margin-right: 15px;
+}
+
+
+/* 2. Utility & Layout */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 3. Header & Navigation (General styles - apply to LTR and RTL) */
+header {
+    background: var(--background-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #3a3a3a;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--header-height);
+}
+
+.logo {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    transition: all 0.3s ease-in-out;
+}
+
+.nav-links li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 10px 15px;
+    transition: color 0.3s, background-color 0.3s;
+    border-radius: 5px;
+}
+
+.nav-links li a:hover {
+    color: var(--primary-color);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.menu-icon {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+/* Style for the language selector */
+.language-switcher {
+    margin-right: 20px;
+}
+/* RTL adjustment for language switcher margin */
+body[lang="ar"] .language-switcher {
+    margin-right: 0;
+    margin-left: 20px;
+}
+
+#language-select {
+    padding: 8px 12px;
+    border-radius: 5px;
+    background-color: var(--card-background);
+    color: var(--text-light);
+    border: 1px solid #555;
+    font-family: var(--font-family);
+    cursor: pointer;
+}
+/* 4. Buttons (No change needed) */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--background-dark);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* 5. Main Content Sections - General Styling */
+.section {
+    padding: 80px 0;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid #3a3a3a;
+}
+.section:last-child {
+    border-bottom: none;
+}
+
+.section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.section p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+    color: var(--text-light);
+}
+
+/* RTL adjustments for text alignment within sections */
+body[lang="ar"] .section p {
+    text-align: right;
+}
+body[lang="ar"] #about-me .container {
+    text-align: right;
+}
+body[lang="ar"] .skill-card ul {
+    text-align: right;
+}
+body[lang="ar"] .skill-card ul li {
+    /* Removes the default bullet for RTL list items to prevent position issues */
+    list-style-type: none; 
+}
+body[lang="ar"] #contact form {
+    text-align: right;
+}
+body[lang="ar"] .contact-info p {
+    text-align: right;
+}
+
+
+.section p strong {
+    color: var(--primary-color);
+}
+
+/* Home/Hero Section Specifics */
+#home {
+    min-height: 100vh;
+    text-align: center;
+    background: linear-gradient(rgba(30, 30, 30, 0.85), rgba(30, 30, 30, 0.85)), url('https://picsum.photos/1600/1000') no-repeat center center/cover;
+}
+/* ... other section styles remain unchanged ... */
+
+/* 7. Responsiveness (Mobile Menu) */
+@media (max-width: 768px) {
+    /* Navigation */
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        background-color: var(--background-dark);
+        border-top: 1px solid #3a3a3a;
+        padding: 20px 0;
+    }
+    /* RTL adjustment for mobile menu position */
+    body[lang="ar"] .nav-links {
+        left: auto;
+        right: 0;
+        text-align: right;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        text-align: center;
+        margin: 10px 0;
+    }
+    
+    .nav-actions {
+        display: flex;
+        align-items: center;
+    }
+    .nav-actions .btn-primary {
+        display: none; /* Hide primary button on small screens */
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    /* ... other responsive styles remain unchanged ... */
+
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-content p {
+        margin-bottom: 15px;
+        text-align: center;
+    }
+    .footer-links a {
+        margin: 0 8px;
+    }
+}
